@@ -6,7 +6,9 @@
 #include <NimBLEDevice.h>
 
 #include "can100D.h"
-#include "usb_library.h"
+extern "C" {
+  #include "usb_library.h"
+}
 #include "main.h"
 
 #define CELLPIN   23
@@ -430,7 +432,7 @@ void WiFiInit(){
     }
 
     //Set callback functions
-    esp_now_register_send_cb(OnDataSent);
+    esp_now_register_send_cb((esp_now_send_cb_t)OnDataSent);
     esp_now_register_recv_cb(esp_now_recv_cb_t(lapSlaveInterrupt));
 
     peerInfo.channel = 0;  
